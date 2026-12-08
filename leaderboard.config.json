@@ -1,0 +1,17 @@
+{
+  "identity": "account",
+  "boards": [
+    {
+      "id": "onslaught-v1",
+      "rulesVersion": "v1"
+    },
+    {
+      "id": "fogfront-v1",
+      "rulesVersion": "v1"
+    },
+    {
+      "id": "deathmatch-v1",
+      "rulesVersion": "v1"
+    }
+  ]
+}

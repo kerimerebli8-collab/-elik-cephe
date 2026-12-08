@@ -1,0 +1,162 @@
+:root {
+  font-family: Barlow, "Segoe UI", sans-serif;
+  color: #f4f3ec;
+  background: #10171c;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #game {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body { min-width: 320px; }
+
+#scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background:
+    linear-gradient(90deg, rgb(8 14 19 / 90%), rgb(8 14 19 / 60%) 65%, rgb(8 14 19 / 78%)),
+    linear-gradient(0deg, rgb(8 14 19 / 52%), transparent 58%),
+    #111820;
+}
+
+.overlay[hidden], .hud[hidden] { display: none; }
+
+.panel {
+  width: min(680px, 100%);
+  padding: clamp(24px, 5vw, 56px);
+  border-left: 3px solid #d89c42;
+  background: linear-gradient(110deg, rgb(12 19 24 / 90%), rgb(12 19 24 / 56%));
+  box-shadow: 0 24px 80px rgb(0 0 0 / 32%);
+  backdrop-filter: blur(7px);
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: #d7a752;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+}
+
+h1 {
+  margin: 0;
+  font-family: "Barlow Condensed", Impact, sans-serif;
+  font-size: clamp(58px, 12vw, 112px);
+  font-weight: 800;
+  letter-spacing: 0.025em;
+  line-height: 0.95;
+}
+
+#overlay-copy {
+  max-width: 450px;
+  margin: 20px 0 26px;
+  color: #c2c9c8;
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+button {
+  min-width: 210px;
+  min-height: 52px;
+  border: 0;
+  padding: 0 24px;
+  background: #c88d3f;
+  color: #10171c;
+  cursor: pointer;
+  font: 800 15px "Barlow", sans-serif;
+  letter-spacing: 0.12em;
+  transition: background 120ms ease, transform 120ms ease;
+}
+
+button:hover { background: #e6b15e; transform: translateY(-2px); }
+button:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+
+.controls, .hint {
+  margin: 23px 0 0;
+  color: #e0e1dc;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.hint { margin-top: 5px; color: #9da9a9; }
+
+.hud { position: fixed; inset: 0; pointer-events: none; }
+
+.hud-top {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 18px;
+}
+
+.hud-card {
+  display: grid;
+  gap: 2px;
+  min-width: 100px;
+  padding: 9px 14px;
+  border-top: 2px solid #c88d3f;
+  background: rgb(12 18 22 / 78%);
+  text-align: center;
+}
+
+.hud-card span { color: #a7b0af; font-size: 10px; font-weight: 700; letter-spacing: 0.13em; }
+.hud-card strong { font-family: "Barlow Condensed", Impact, sans-serif; font-size: 26px; }
+.hud-card small { color: #9ba6a5; font: 500 14px Barlow, sans-serif; }
+.health-card strong { color: #c8e4cf; }
+.ammo-card strong { color: #eec275; }
+
+.crosshair {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 22px;
+  height: 22px;
+  transform: translate(-50%, -50%);
+}
+
+.crosshair i { position: absolute; display: block; background: #fff3d4; box-shadow: 0 0 4px #182028; }
+.crosshair i:nth-child(1), .crosshair i:nth-child(2) { left: 10px; width: 2px; height: 7px; }
+.crosshair i:nth-child(1) { top: 0; }
+.crosshair i:nth-child(2) { bottom: 0; }
+.crosshair i:nth-child(3), .crosshair i:nth-child(4) { top: 10px; width: 7px; height: 2px; }
+.crosshair i:nth-child(3) { left: 0; }
+.crosshair i:nth-child(4) { right: 0; }
+
+.status {
+  position: absolute;
+  top: 59%;
+  left: 50%;
+  margin: 0;
+  color: #f0c16e;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-shadow: 0 2px 6px #000;
+  transform: translateX(-50%);
+}
+
+@media (max-width: 560px) {
+  .hud-top { gap: 4px; padding: 10px 6px; }
+  .hud-card { min-width: 0; flex: 1; padding: 8px 4px; }
+  .hud-card span { font-size: 8px; }
+  .hud-card strong { font-size: 21px; }
+  .panel { padding: 26px 22px; }
+  .controls { font-size: 11px; }
+}

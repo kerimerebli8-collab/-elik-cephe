@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="az">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111820" />
+    <meta
+      name="description"
+      content="Iron Rift: Onslaught — brauzerdə işləyən, dalğalarla döyüş temalı birinci şəxs atıcı oyunu."
+    />
+    <title>Iron Rift: Onslaught</title>
+  </head>
+  <body>
+    <main id="game">
+      <canvas id="scene" aria-label="Iron Rift FPS oyun səhnəsi"></canvas>
+      <section id="overlay" class="overlay">
+        <div class="panel">
+          <p class="eyebrow">KESTREL TERMINAL · TƏK OYUNÇU</p>
+          <h1 id="overlay-title">IRON RIFT</h1>
+          <p id="overlay-copy">Dalğalarla gələn muzdluları dayandır. Bu limandan sağ çıx.</p>
+          <button id="start" type="button">OYUNA BAŞLA</button>
+          <p class="controls">W A S D — hərəkət · Siçan — nişan al · Sol klik — atəş · R — doldur · Shift — qaç</p>
+          <p class="hint">Siçan idarəsi üçün oyun başlayanda kliklə. ESC — fasilə.</p>
+        </div>
+      </section>
+      <div id="hud" class="hud" hidden>
+        <div class="hud-top">
+          <div class="hud-card"><span>DALĞA</span><strong id="wave">1</strong></div>
+          <div class="hud-card"><span>ELIMINASİYA</span><strong id="kills">0</strong></div>
+          <div class="hud-card health-card"><span>ZİREH</span><strong><span id="health">100</span><small> / 100</small></strong></div>
+          <div class="hud-card ammo-card"><span>GÜLLƏ</span><strong id="ammo">30 / 120</strong></div>
+        </div>
+        <div class="crosshair" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <p id="status" class="status" aria-live="polite"></p>
+      </div>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
